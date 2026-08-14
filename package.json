@@ -1,0 +1,44 @@
+{
+  "name": "opencode-orca-hint",
+  "version": "0.1.0",
+  "description": "Injects a system-prompt hint into opencode when running inside the Orca app, so the agent reaches for the orca-cli skill and Orca's tools instead of raw shell workarounds.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "orca",
+    "orca-cli",
+    "agent"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.18.13",
+    "@types/node": "^26.2.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.6.0"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true
+  }
+}
