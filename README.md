@@ -11,7 +11,7 @@ This plugin detects the Orca environment and injects a short hint into the syste
 ## How it works
 
 - Detects the environment through environment variables exported by the Orca app (`ORCA_CLI_COMMAND`, `ORCA_DEV_REPO_ROOT`, or any `ORCA_*` variable).
-- When detected, appends a few lines to the system prompt via the `experimental.chat.system.transform` hook.
+- When detected, appends a few lines to the system prompt through OpenCode V2's `session.context` hook.
 - When not detected, the plugin is a no-op — no overhead in regular terminals.
 
 ## Install
@@ -20,16 +20,24 @@ This plugin detects the Orca environment and injects a short hint into the syste
 opencode plugin install opencode-orca-hint
 ```
 
-Or add it to the `plugin` array in your `opencode.json`:
+Or add it to the `plugins` array in your `opencode.json`:
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["opencode-orca-hint"]
+  "plugins": ["opencode-orca-hint"]
 }
 ```
 
 Restart opencode after installing.
+
+> **Orca + OpenCode V2:** OpenCode V2 runs as a background service, and this
+> plugin reads the environment of that service — not of each terminal.
+> If the service was first started outside Orca, it won't see Orca's
+> variables. Start (or restart) the service from inside Orca's terminal
+> before testing, e.g. run `opencode` there for the first time or execute
+> `opencode service restart` from an Orca terminal so the service inherits
+> the `ORCA_*` environment.
 
 ## Verify
 
@@ -41,7 +49,7 @@ It should answer that it is running inside the Orca app, not a standalone termin
 
 ## Requirements
 
-- [opencode](https://opencode.ai) ^1.0.0
+- [OpenCode](https://opencode.ai) ^2.0.14
 
 ## License
 

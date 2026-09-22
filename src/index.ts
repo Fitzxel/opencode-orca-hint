@@ -1,4 +1,4 @@
-import type { Plugin } from "@opencode-ai/plugin";
+import { Plugin } from "@opencode/plugin";
 
 const ORCA_ENV_MARKERS = ["ORCA_CLI_COMMAND", "ORCA_DEV_REPO_ROOT"];
 
@@ -16,15 +16,14 @@ function inOrcaEnv() {
   );
 }
 
-const OrcaHintPlugin: Plugin = async () => {
-  if (!inOrcaEnv()) {
-    return {};
-  }
-  return {
-    "experimental.chat.system.transform": async (_input, output) => {
-      output.system.push(...ORCA_HINT);
-    },
-  };
-};
+export default Plugin.define({
+  id: "opencode-orca-hint",
 
-export default OrcaHintPlugin;
+  async setup(ctx) {
+    if (!inOrcaEnv()) return;
+
+    await ctx.session.hook("context", (event) => {
+      event.system.push(...ORCA_HINT.map((text) => ({ type: "text" as const, text })));
+    });
+  },
+});
